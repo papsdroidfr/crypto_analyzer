@@ -89,7 +89,7 @@ def _build_engine(
     from src.alerts.alert_rules import build_default_registry
     from src.charts.chart_generator import MatplotlibChartGenerator
     from src.config_loader import JsonConfigLoader
-    from src.fetchers.binance_fetcher import BinanceFetcher
+    from src.fetchers.okx_fetcher import OKXFetcher
     from src.indicators.technical_indicators import TechnicalIndicatorCalculator
     from src.notifiers.discord_notifier import DiscordNotifier
 
@@ -102,7 +102,7 @@ def _build_engine(
 
     config = config_loader.load()
 
-    fetcher    = BinanceFetcher()
+    fetcher    = OKXFetcher()
     calculator = TechnicalIndicatorCalculator()
     charts     = MatplotlibChartGenerator()
     registry   = build_default_registry()
@@ -158,7 +158,7 @@ def cmd_simulate(args):
     from src.alerts.alert_simulator import AlertSimulator
     from src.charts.chart_generator import MatplotlibChartGenerator
     from src.config_loader import JsonConfigLoader
-    from src.fetchers.binance_fetcher import BinanceFetcher
+    from src.fetchers.okx_fetcher import OKXFetcher
     from src.indicators.technical_indicators import TechnicalIndicatorCalculator
 
     no_notifier = getattr(args, "no_notifier", False)
@@ -178,7 +178,7 @@ def cmd_simulate(args):
         )
 
     simulator = AlertSimulator(
-        fetcher=BinanceFetcher(),
+        fetcher=OKXFetcher(),
         calculator=TechnicalIndicatorCalculator(),
         rule_registry=build_default_registry(),
         config=config,
@@ -194,7 +194,7 @@ def cmd_chart(args) -> None:
     """Génère un graphique ad-hoc pour un symbole et une timeframe donnés."""
     from src.charts.chart_generator import MatplotlibChartGenerator
     from src.config_loader import JsonConfigLoader
-    from src.fetchers.binance_fetcher import BinanceFetcher
+    from src.fetchers.okx_fetcher import OKXFetcher
     from src.indicators.technical_indicators import TechnicalIndicatorCalculator
     from src.interfaces import Symbol, Timeframe
 
@@ -208,7 +208,7 @@ def cmd_chart(args) -> None:
     tf     = Timeframe(**tf_cfg)
     symbol = Symbol(args.symbol)
 
-    fetcher    = BinanceFetcher()
+    fetcher    = OKXFetcher()
     calculator = TechnicalIndicatorCalculator()
     generator  = MatplotlibChartGenerator()
 

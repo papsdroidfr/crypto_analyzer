@@ -6,7 +6,7 @@ Ce document décrit la structure orientée objet de l’application de surveilla
 
 L’architecture suit une approche en couches :
 
-- Couche d’accès aux données : récupération OHLCV depuis Binance
+- Couche d’accès aux données : récupération OHLCV depuis OKX via ccxt
 - Couche d’analyse : calcul des indicateurs techniques
 - Couche de règles : evaluation des alertes
 - Couche de présentation : génération de graphiques et notification Discord
@@ -76,15 +76,17 @@ classDiagram
         +load() dict
     }
 
-    class BinanceFetcher {
+    class OKXFetcher {
         -int timeout
         -int retry
+        -OKX exchange
         +fetch(symbol, timeframe, limit) OHLCVData
         -_resolve_interval(timeframe) str
         -_fetch_paginated(symbol, interval, limit) DataFrame
         -_fetch_single(symbol, interval, limit, end_time_ms) DataFrame
         -_get_with_retry(params) list
     }
+    note for OKXFetcher "Source OKX via ccxt"
 
     class TechnicalIndicatorCalculator {
         +calculate(data) DataFrame
@@ -188,7 +190,7 @@ classDiagram
         +cmd_chart(args)
     }
 
-    IDataFetcher <|.. BinanceFetcher
+    IDataFetcher <|.. OKXFetcher
     IIndicatorCalculator <|.. TechnicalIndicatorCalculator
     IAlertRule <|.. ThresholdAlertRule
     INotifier <|.. DiscordNotifier
@@ -208,14 +210,14 @@ classDiagram
     AlertCondition --> Operand
     ThresholdAlertRule --> Alert
 
-    BinanceFetcher --> OHLCVData
+    OKXFetcher --> OHLCVData
     TechnicalIndicatorCalculator --> OHLCVData
     MatplotlibChartGenerator --> OHLCVData
     DiscordNotifier --> Alert
 
     Runner --> AlertEngine
     Runner --> JsonConfigLoader
-    Runner --> BinanceFetcher
+    Runner --> OKXFetcher
     Runner --> TechnicalIndicatorCalculator
     Runner --> MatplotlibChartGenerator
     Runner --> DiscordNotifier
@@ -238,7 +240,7 @@ classDiagram
 
 ### 2. Couche d’accès aux données
 
-- BinanceFetcher : récupère les bougies OHLCV depuis l’API Binance
+- OKXFetcher : récupère les bougies OHLCV depuis OKX via ccxt
 
 ### 3. Couche d’analyse technique
 
@@ -268,7 +270,7 @@ sequenceDiagram
     participant User as Utilisateur / Cron
     participant Runner as Runner
     participant Engine as AlertEngine
-    participant Fetcher as BinanceFetcher
+    participant Fetcher as OKXFetcher
     participant Calc as TechnicalIndicatorCalculator
     participant Rules as ThresholdAlertRule
     participant Chart as MatplotlibChartGenerator
@@ -296,7 +298,7 @@ sequenceDiagram
 - Entrée : [src/engine/runner.py](../src/engine/runner.py)
 - Orchestration : [src/alerts/alert_engine.py](../src/alerts/alert_engine.py)
 - Règles : [src/alerts/alert_rules.py](../src/alerts/alert_rules.py)
-- Données : [src/fetchers/binance_fetcher.py](../src/fetchers/binance_fetcher.py)
+- Données : [src/fetchers/okx_fetcher.py](../src/fetchers/okx_fetcher.py)
 - Indicateurs : [src/indicators/technical_indicators.py](../src/indicators/technical_indicators.py)
 - Graphiques : [src/charts/chart_generator.py](../src/charts/chart_generator.py)
 - Notifications : [src/notifiers/discord_notifier.py](../src/notifiers/discord_notifier.py)

@@ -52,7 +52,7 @@ def test_build_engine_uses_command_specific_webhook(monkeypatch, command):
         lambda **dependencies: dependencies,
     )
     monkeypatch.setattr(
-        "src.fetchers.binance_fetcher.BinanceFetcher", lambda: None
+        "src.fetchers.okx_fetcher.OKXFetcher", lambda: None
     )
     monkeypatch.setattr(
         "src.indicators.technical_indicators.TechnicalIndicatorCalculator",
@@ -84,7 +84,7 @@ def test_build_engine_no_notifier_ignores_invalid_discord_settings(
         lambda **dependencies: dependencies,
     )
     monkeypatch.setattr(
-        "src.fetchers.binance_fetcher.BinanceFetcher", lambda: None
+        "src.fetchers.okx_fetcher.OKXFetcher", lambda: None
     )
     monkeypatch.setattr(
         "src.indicators.technical_indicators.TechnicalIndicatorCalculator",
@@ -133,7 +133,7 @@ def test_cmd_simulate_ignores_invalid_discord_settings(monkeypatch, tmp_path):
         "src.alerts.alert_simulator.AlertSimulator", FakeSimulator
     )
     monkeypatch.setattr(
-        "src.fetchers.binance_fetcher.BinanceFetcher", lambda: None
+        "src.fetchers.okx_fetcher.OKXFetcher", lambda: None
     )
     monkeypatch.setattr(
         "src.indicators.technical_indicators.TechnicalIndicatorCalculator",
@@ -185,7 +185,7 @@ def test_cmd_simulate_uses_simulation_webhook_by_default(monkeypatch):
         "src.charts.chart_generator.MatplotlibChartGenerator", lambda: None
     )
     monkeypatch.setattr(
-        "src.fetchers.binance_fetcher.BinanceFetcher", lambda: None
+        "src.fetchers.okx_fetcher.OKXFetcher", lambda: None
     )
     monkeypatch.setattr(
         "src.indicators.technical_indicators.TechnicalIndicatorCalculator",

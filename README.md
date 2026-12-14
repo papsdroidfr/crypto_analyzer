@@ -1,6 +1,6 @@
 # CryptoAnalyzer
 
-CryptoAnalyzer est une application Python orientée architecture qui récupère des données OHLCV depuis Binance, calcule des indicateurs techniques, applique des règles d’alerte et publie des alertes sur Discord avec un graphique associé.
+CryptoAnalyzer est une application Python orientée architecture qui récupère des données OHLCV depuis OKX, calcule des indicateurs techniques, applique des règles d’alerte et publie des alertes sur Discord avec un graphique associé.
 
 ## Architecture
 
@@ -59,7 +59,7 @@ classDiagram
         +generate(data, enriched_df, output_path) str
     }
 
-    class BinanceFetcher {
+    class OKXFetcher {
         +fetch(symbol, timeframe, limit) OHLCVData
     }
 
@@ -93,7 +93,7 @@ classDiagram
         +generate(data, enriched_df, output_path) str
     }
 
-    IDataFetcher <|.. BinanceFetcher
+    IDataFetcher <|.. OKXFetcher
     IIndicatorCalculator <|.. TechnicalIndicatorCalculator
     IAlertRule <|.. ThresholdAlertRule
     INotifier <|.. DiscordNotifier
@@ -107,7 +107,7 @@ classDiagram
     AlertEngine --> Alert
 
     AlertRuleRegistry --> IAlertRule
-    BinanceFetcher --> OHLCVData
+    OKXFetcher --> OHLCVData
     TechnicalIndicatorCalculator --> OHLCVData
     MatplotlibChartGenerator --> OHLCVData
     DiscordNotifier --> Alert
@@ -122,7 +122,7 @@ classDiagram
 
 ## Composants principaux
 
-- Fetcher : récupère les bougies OHLCV depuis Binance
+- Fetcher : récupère les bougies OHLCV depuis OKX via ccxt
 - Indicateurs : calcule les SMA, RSI, MACD et Bollinger
 - Règles : déclenchent des alertes selon des conditions configurables
 - Moteur : orchestre l’ensemble du pipeline
@@ -169,6 +169,9 @@ Fichiers principaux :
 Points de configuration importants :
 - `symbols` : paires à surveiller
 - `timeframes` : périodes de temps utilisées
+- Les cours OHLCV proviennent du marché spot OKX via `ccxt`. Les symboles
+  compacts configurés (par exemple `BTCUSDC`) sont convertis au format ccxt
+  (`BTC/USDC`) à la requête.
 - `discord.webhook_urls.daily` : webhook des alertes quotidiennes
 - `discord.webhook_urls.hourly` : webhook des alertes horaires
 - `discord.webhook_urls.weekly` : webhook des alertes hebdomadaires

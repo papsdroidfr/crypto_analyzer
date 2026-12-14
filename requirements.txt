@@ -6,6 +6,8 @@ pyarrow==23.0.1
 pandas==2.2.2
 # Requêtes HTTP
 requests==2.33.0
+# API d'échange unifiée
+ccxt>=4.4.0
 # Graphiques (backend Agg non-interactif pour headless)
 matplotlib==3.9.0
 numpy==1.26.4

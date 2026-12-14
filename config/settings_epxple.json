@@ -1,7 +1,7 @@
 {
   "_comment": "Configuration CryptoAnalyzer — éditez ce fichier pour personnaliser le comportement.",
 
-  "_fetcher": "Binance API publique — aucune clé nécessaire",
+  "_fetcher": "OKX via ccxt — API publique, aucune clé nécessaire",
 
   "symbols": [
     "BTCUSDC",
