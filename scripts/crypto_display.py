@@ -6,7 +6,7 @@ import time as t_module
 import requests
 from luma.core.interface.serial import i2c
 from luma.core.render import canvas
-from luma.oled.device import sh1106
+from luma.oled.device import ssd1309
 
 class SystemMonitor:
     """Gère la lecture des capteurs système du Raspberry Pi."""
@@ -46,11 +46,11 @@ class BinanceClient:
         return data
 
 class OLEDRenderer:
-    """Gère l'affichage des données sur l'écran SH1106 1.3' via luma.oled et canvas."""
+    """Gère l'affichage des données sur l'écran SSD1309 128x64 via luma.oled."""
 
     def __init__(self, port: int = 1, address: int = 0x3C):
         self.serial = i2c(port=port, address=address)
-        self.device = sh1106(self.serial, width=128, height=64, rotate=0)
+        self.device = ssd1309(self.serial, width=128, height=64, rotate=0)
 
     def power_off(self):
         """Éteint complètement l'écran OLED (veille)."""
@@ -145,7 +145,7 @@ class CryptoAppController:
 
     def run_loop(self):
         """Exécute la boucle infinie de mise à jour toutes les 5 minutes."""
-        print("Démarrage du service d'affichage crypto ergonomique...")
+        print("Démarrage du service d'affichage crypto sur SSD1309...")
         while True:
             try:
                 cpu_temp = self.system_monitor.get_cpu_temperature()
